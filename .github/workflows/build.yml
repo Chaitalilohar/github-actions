@@ -1,0 +1,15 @@
+
+name: Build and Push Docker Images
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  docker:
+    uses: ./.github/workflows/docker-push.yml
+    with:
+      image_tag: sha-${{ github.sha }}
+    secrets: inherit
